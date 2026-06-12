@@ -35,7 +35,26 @@ async function run() {
       const result = await newBookingCollection.insertOne(newBooking);
       res.send(result);
     });
+    //all booking data show korar api
+     app.get('/newbook', async (req, res) => {
+      const cursor = newBookingCollection.find();
+      const result = await cursor.toArray();
+      res.send(result);
+    });
     //......................................................
+    //edit korar api
+    app.patch("/newbook/:id", async (req, res) => {
+      const id = req.params.id;
+      const updatedBooking = req.body;
+      const result = await newBookingCollection.updateOne({ _id: new ObjectId(id) }, { $set: updatedBooking });
+      res.send(result);
+    });
+    //...delete.......
+    app.delete("/newbook/:id", async (req, res) => {
+      const id = req.params.id;
+      const result = await newBookingCollection.deleteOne({ _id: new ObjectId(id) });
+      res.send(result);
+    });
     //akhon all Booking Api niche likhbo
     app.get('/allbook', async (req, res) => {
       const cursor = BookingsCollection.find();
